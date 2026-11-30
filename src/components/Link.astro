@@ -1,0 +1,25 @@
+---
+// a link tag that allows you to slot in content and also receive an href as a prop
+const { href } = Astro.props;
+import "../styles/global.css";
+---
+
+<!-- call links in this component file as Links whereever you want to use them -->
+<!-- everything that references a link will now reference this custom component -->
+
+<a href={href} class="text-5xl">
+  <slot />
+</a>
+
+<!-- any style tags inside of an astro file are scoped to that particular file -->
+<!-- this style only applies to this component, not all "a" tags on the site -->
+<!-- you can also style different variants using this method (filled in, border, etc..) -->
+<!-- if you need to update the styling of these specific links, you do it in this component -->
+<!-- the style tag, or class have to be present in order for this to work -->
+<!-- you can also import a stylesheet to use styles instead of adding them manually with a css module using {} and .notation class={styles.link} -->
+<!-- you can make styles global by using the "is:global" declaration but this is not typically what you for to a global stylesheet  -->
+<style>
+  a {
+    color: red;
+  }
+</style>

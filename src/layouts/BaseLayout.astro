@@ -1,0 +1,41 @@
+---
+// any astro route or component that uses this layout, can drop content right here
+// this base layout has html content aht will render in any route page
+// the nav will show up on the about and home pages because it uses BaseLayout on those respective pages
+// anywhere you import a css file, its global for anything in that file AND its slots and component references
+// anywhere you import styling, that component and anything inside that component will be affected
+import "../styles/global.css";
+
+// when using alot of props, you can just destructure the Astro.props object to avoid having to type the whole thing in over and over
+const { title } = Astro.props;
+
+import Link from "../components/Link.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- template out properties -->
+    <!-- reference props in routes by adding the property to the BaseLayout element -->
+    <title>{title}</title>
+  </head>
+  <body>
+    <!-- you can use slots to drop content into everysingle page -->
+    <main>
+      <nav>
+        <!-- Link replaces the "a" tag becuase the links are now a component -->
+        <Link href="/">Home</Link>
+        <Link href="/about">About</Link>
+      </nav>
+
+      <!-- this slot renders the H1 in the BaseLayout tage on the about page -->
+      <!-- you can give slots names here but the slot name must match the element name in the route -->
+      <!-- this is especially good when making sidebars -->
+      <!-- you can have a default slot and a named slot -->
+      <!-- doing this will allow you to style slots differently -->
+      <slot name="h1 content" />
+    </main>
+  </body>
+</html>
